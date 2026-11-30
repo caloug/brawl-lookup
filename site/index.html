@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://cdn.brawlify.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c0318; --panel:#1a0f2e; --panel2:#221539; --line:#3a2458; --fg:#f5f1ff; --muted:#a699c4;
     --accent:#ff2d78; --accent-t:#ffb020; --accent-dim:rgba(255,45,120,.16);
-    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    --font-head: "Manrope", var(--font);
+    --font: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-head: "Lilita One", var(--font);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;min-height:100%}
@@ -53,7 +53,7 @@
 
   .hero{text-align:center;padding:30px 10px 28px}
   .hero .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.3em;font-size:11.5px;text-transform:uppercase;margin:0 0 12px}
-  .hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,8vw,46px);margin:0 0 12px;letter-spacing:-.025em;line-height:1.08}
+  .hero h1{font-family:var(--font-head);font-weight:400;font-size:clamp(28px,7.5vw,42px);margin:0 0 12px;letter-spacing:-.01em;line-height:1.14}
   .hero p{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:420px}
 
   form.search{display:flex;gap:8px;margin:28px auto 0;max-width:420px}
@@ -61,8 +61,8 @@
     font-size:16px;padding:0 18px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;transition:border-color .15s,box-shadow .15s}
   .search input::placeholder{color:#64646c;text-transform:none;font-weight:500;letter-spacing:normal}
   .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
-  .search button{height:52px;padding:0 22px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-weight:800;
-    font-family:var(--font-head);font-size:14.5px;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}
+  .search button{height:52px;padding:0 22px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-weight:400;
+    font-family:var(--font-head);letter-spacing:.02em;font-size:15px;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}
   .search button:disabled{opacity:.55;cursor:default}
   .search button:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
   .search button:active:not(:disabled){transform:translateY(0)}
@@ -83,7 +83,7 @@
     padding:26px;margin-top:4px;animation:rise .35s ease both}
   .pcard{display:flex;align-items:center;gap:16px}
   .pcard img.ic{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);flex:none;background:#111}
-  .pcard .nm{font-family:var(--font-head);font-weight:800;font-size:19px;letter-spacing:-.01em;word-break:break-word}
+  .pcard .nm{font-family:var(--font-head);font-weight:400;font-size:19px;letter-spacing:.005em;word-break:break-word}
   .pcard .tag{color:var(--muted);font-size:12.5px;font-weight:600}
   .pcard .club{color:var(--muted);font-size:12.5px;margin-top:3px}
   .pcard .club b{color:var(--fg)}
@@ -95,16 +95,16 @@
   .ring-box .track{stroke:var(--line)}
   .ring-box .bar{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:0 1000;transition:stroke-dasharray 1s cubic-bezier(.2,.9,.2,1)}
   .ring-box .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ring-box .num b{font-family:var(--font-head);font-weight:800;font-size:34px;line-height:1}
+  .ring-box .num b{font-family:var(--font-head);font-weight:400;font-size:32px;line-height:1}
   .ring-box .num span{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 
   .side-stats{display:flex;flex-direction:column;gap:10px;flex:1;min-width:160px}
   .side-stat{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
     display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  .side-stat b{font-family:var(--font-head);font-weight:800;font-size:20px}
+  .side-stat b{font-family:var(--font-head);font-weight:400;font-size:19px}
   .side-stat span{color:var(--muted);font-size:12px;font-weight:600}
 
-  h2.sec{font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.01em;margin:28px 2px 14px}
+  h2.sec{font-family:var(--font-head);font-weight:400;font-size:15px;letter-spacing:.02em;margin:28px 2px 14px}
 
   .brawlers{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;animation:rise .4s ease both .05s}
   .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);
@@ -130,7 +130,7 @@
   .boost-chip.sel span{color:var(--accent-t)}
   .boost-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
   .boost-head span{color:var(--muted);font-size:13px;font-weight:600}
-  .boost-head b{font-family:var(--font-head);font-weight:800;font-size:20px;color:var(--accent-t)}
+  .boost-head b{font-family:var(--font-head);font-weight:400;font-size:19px;color:var(--accent-t)}
   .boost-bar{height:6px;border-radius:999px;background:var(--line);margin-top:12px;overflow:hidden}
   .boost-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-t));border-radius:999px;transition:width .4s cubic-bezier(.2,.9,.2,1)}
 
