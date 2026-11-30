@@ -78,6 +78,50 @@
     return box;
   }
 
+  // ---- Coût de boost ranked (Mythic I → Pro), selon la grille de tarifs fournie ----
+  // Chaque entrée = prix pour passer du rang précédent à celui-ci.
+  const RANK_STEPS = [
+    { name: 'MYTHIC I', display: 'Mythic I', price: 0 },
+    { name: 'MYTHIC II', display: 'Mythic II', price: 3 },
+    { name: 'MYTHIC III', display: 'Mythic III', price: 4 },
+    { name: 'LEGENDARY I', display: 'Legendary I', price: 5 },
+    { name: 'LEGENDARY II', display: 'Legendary II', price: 10 },
+    { name: 'LEGENDARY III', display: 'Legendary III', price: 13 },
+    { name: 'MASTERS I', display: 'Masters I', price: 15 },
+    { name: 'MASTERS II', display: 'Masters II', price: 40 },
+    { name: 'MASTERS III', display: 'Masters III', price: 65 },
+    { name: 'PRO', display: 'Pro', price: 140 },
+  ];
+  function rankIndex(name) {
+    if (!name) return -1;
+    return RANK_STEPS.findIndex((r) => r.name === String(name).toUpperCase().trim());
+  }
+  function boostCost(fromIdx, toIdx) {
+    let total = 0;
+    for (let i = fromIdx + 1; i <= toIdx; i++) total += RANK_STEPS[i].price;
+    return total;
+  }
+  // Construit la section "coût du boost" si on connaît le rang ranked actuel du joueur.
+  function renderBoostCost(p) {
+    const currentName = p.rankedRankName || p.currentRankedRankName || p.rankedTierName;
+    const idx = rankIndex(currentName);
+    if (idx < 0) return null; // rang non reconnu ou information absente : on n'invente rien
+    const targetIdx = idx < RANK_STEPS.length - 1 ? (idx < rankIndex('MASTERS I') ? rankIndex('MASTERS I') : RANK_STEPS.length - 1) : -1;
+    if (targetIdx < 0 || targetIdx <= idx) return null; // déjà au rang maximum (Pro)
+    const target = RANK_STEPS[targetIdx];
+    const cost = boostCost(idx, targetIdx);
+    const box = el('div', 'boost');
+    const head = el('div', 'boost-head');
+    head.append(el('span', null, `De ${RANK_STEPS[idx].display} à ${target.display}`));
+    head.append(el('b', null, cost + ' €'));
+    box.append(head);
+    const bar = el('div', 'boost-bar');
+    const fill = el('div', 'boost-fill'); fill.style.width = '0%';
+    bar.append(fill); box.append(bar);
+    requestAnimationFrame(() => { fill.style.width = Math.round((idx / targetIdx) * 100) + '%'; });
+    return box;
+  }
+
   function renderPlayer(p) {
     result.replaceChildren();
     const card = el('div', 'card');
@@ -105,6 +149,12 @@
     result.append(card);
     countUp(trophyStat.querySelector('b'), p.trophies, 900);
     countUp(totalStat.querySelector('b'), allBrawlers.length, 900);
+
+    const boost = renderBoostCost(p);
+    if (boost) {
+      result.append(el('h2', 'sec', 'Coût de boost ranked'));
+      result.append(boost);
+    }
 
     if (p11.length) {
       result.append(el('h2', 'sec', `Ses brawlers Power 11`));
