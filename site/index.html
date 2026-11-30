@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brawl Lookup — cherche n'importe quel joueur</title>
-<meta name="description" content="Entre n'importe quel tag Brawl Stars et vois son profil : trophées, brawlers, derniers combats.">
+<meta name="description" content="Entre n'importe quel tag Brawl Stars et vois combien de brawlers Power 11 il a.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://cdn.brawlify.com">
 <style>
@@ -59,6 +59,7 @@
   .pcard .club b{color:var(--fg)}
 
   .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  .stat-grid.two{grid-template-columns:repeat(2,1fr)}
   @media (max-width:520px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
   .stat{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:12px}
   .stat b{display:block;font-family:var(--font-head);font-weight:800;font-size:19px}
@@ -66,27 +67,12 @@
 
   h2.sec{font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.02em;margin:26px 0 12px}
 
-  .brawler-tools{display:flex;gap:8px;margin:-6px 0 12px}
-  .brawler-tools .tog{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
-  .brawler-tools .tog.on{color:var(--fg);border-color:var(--accent);background:rgba(239,35,60,.12)}
-
   .brawlers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
   .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
   .brawler.p11{border-color:var(--accent)}
   .brawler img{width:34px;height:34px;flex:none}
   .brawler .bn{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brawler .bt{color:var(--muted);font-size:11px}
-
-  .battles{display:flex;flex-direction:column;gap:8px}
-  .battle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  .battle img{width:30px;height:30px;border-radius:50%;flex:none;background:#111}
-  .battle .bm{flex:1;min-width:0}
-  .battle .bm b{display:block;font-size:13px;font-weight:700}
-  .battle .bm span{color:var(--muted);font-size:11.5px}
-  .battle .res{font-weight:800;font-size:13px;flex:none}
-  .battle .res.win{color:#39d98a}
-  .battle .res.loss{color:var(--accent-t)}
-  .battle .res.draw{color:var(--muted)}
 
   .foot{text-align:center;color:#55555c;font-size:12px;margin-top:40px}
   .foot a{color:#7a7a82}
@@ -99,7 +85,7 @@
     <section class="hero" id="hero">
       <p class="eyebrow">Brawl Stars</p>
       <h1>Cherche n'importe quel joueur</h1>
-      <p>Entre un tag et vois son profil : trophées, brawlers, derniers combats — en direct.</p>
+      <p>Entre un tag et vois combien de brawlers Power 11 il a — en direct.</p>
       <form class="search" id="searchForm">
         <input id="tagInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
           placeholder="#XXXXXXX" aria-label="Tag Brawl Stars">
