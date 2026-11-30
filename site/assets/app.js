@@ -102,69 +102,29 @@
     for (let i = fromIdx + 1; i <= toIdx; i++) total += RANK_STEPS[i].price;
     return total;
   }
-  // Fond sombre partagé affiché derrière un menu de rang ouvert, pour bien le détacher
-  // visuellement du contenu (brawlers, etc.) qui se trouve juste en dessous.
-  let boostBackdrop = null;
-  function getBoostBackdrop() {
-    if (!boostBackdrop) {
-      boostBackdrop = el('div', 'boost-backdrop');
-      boostBackdrop.onclick = () => closeAllRankMenus();
-      document.body.append(boostBackdrop);
-    }
-    return boostBackdrop;
-  }
-  function closeAllRankMenus() {
-    document.querySelectorAll('.boost-menu.open').forEach((m) => {
-      m.classList.remove('open');
-      const f = m.closest('.boost-field'); if (f) f.classList.remove('open');
-    });
-    if (boostBackdrop) boostBackdrop.classList.remove('open');
-  }
-
-  // Un menu déroulant perso avec l'icône de rang à côté de chaque choix
-  // (un <select> natif ne peut pas afficher d'image dans ses options).
-  function rankField(initialIdx, onChange) {
-    const field = el('div', 'boost-field');
-    const ctrl = el('div', 'boost-sel');
-    ctrl.tabIndex = 0;
-    const icon = img(RANK_ICON(RANK_STEPS[initialIdx].tier), null);
-    const label = el('span', 'boost-sel-label', RANK_STEPS[initialIdx].display);
-    ctrl.append(icon, label, el('span', 'boost-sel-caret', '▾'));
-    field.append(ctrl);
-
-    const menu = el('div', 'boost-menu');
-    const items = RANK_STEPS.map((r, i) => {
-      const item = el('div', 'boost-menu-item' + (i === initialIdx ? ' sel' : ''));
-      item.append(img(RANK_ICON(r.tier), null), el('span', null, r.display));
-      item.onclick = () => {
-        icon.src = RANK_ICON(r.tier);
-        label.textContent = r.display;
-        items.forEach((it, k) => it.classList.toggle('sel', k === i));
-        closeAllRankMenus();
+  // Rangée de "chips" tactiles (icône + nom du rang) — aucun menu déroulant ni overlay,
+  // juste des boutons qu'on tape, avec défilement horizontal si ça dépasse.
+  function rankChips(selectedIdx, onChange) {
+    const row = el('div', 'boost-row');
+    const chips = RANK_STEPS.map((r, i) => {
+      const chip = el('div', 'boost-chip' + (i === selectedIdx ? ' sel' : ''));
+      chip.append(img(RANK_ICON(r.tier), null), el('span', null, r.display));
+      chip.onclick = () => {
+        chips.forEach((c, k) => c.classList.toggle('sel', k === i));
         onChange(i);
       };
-      menu.append(item);
-      return item;
+      row.append(chip);
+      return chip;
     });
-    field.append(menu);
-
-    ctrl.onclick = (e) => {
-      e.stopPropagation();
-      const willOpen = !menu.classList.contains('open');
-      closeAllRankMenus();
-      if (willOpen) {
-        menu.classList.add('open'); field.classList.add('open');
-        getBoostBackdrop().classList.add('open');
-        const sel = menu.querySelector('.boost-menu-item.sel');
-        if (sel) sel.scrollIntoView({ block: 'center' });
-      }
+    row.scrollToSel = () => {
+      const s = row.querySelector('.sel');
+      if (s) s.scrollIntoView({ inline: 'center', block: 'nearest' });
     };
-    menu.addEventListener('click', (e) => e.stopPropagation());
-    return field;
+    return row;
   }
 
-  // Construit la section "coût du boost" : deux menus (départ / arrivée) librement modifiables,
-  // pré-remplis avec le rang ranked actuel du joueur quand on le connaît.
+  // Construit la section "coût du boost" : deux rangées de rangs tapables (départ / arrivée),
+  // pré-remplies avec le rang ranked actuel du joueur quand on le connaît.
   function renderBoostCost(p) {
     const currentName = p.rankedRankName || p.currentRankedRankName || p.rankedTierName;
     const detected = rankIndex(currentName);
@@ -172,7 +132,6 @@
     let toIdx = detected >= 0 && detected < rankIndex('MASTERS I') ? rankIndex('MASTERS I') : RANK_STEPS.length - 1;
 
     const box = el('div', 'boost');
-    const pickers = el('div', 'boost-pickers');
 
     const head = el('div', 'boost-head');
     const priceEl = el('b', null, '0 €');
@@ -187,12 +146,15 @@
       fill.style.width = Math.round((fromIdx / toIdx) * 100) + '%';
     };
 
-    const fromField = rankField(fromIdx, (i) => { fromIdx = i; update(); });
-    const toField = rankField(toIdx, (i) => { toIdx = i; update(); });
-    pickers.append(fromField, el('span', 'boost-arrow', '→'), toField);
+    box.append(el('div', 'boost-rowlabel', 'Départ'));
+    const fromRow = rankChips(fromIdx, (i) => { fromIdx = i; update(); });
+    box.append(fromRow);
+    box.append(el('div', 'boost-rowlabel', 'Arrivée'));
+    const toRow = rankChips(toIdx, (i) => { toIdx = i; update(); });
+    box.append(toRow);
+    box.append(head, bar);
 
-    box.append(pickers, head, bar);
-    requestAnimationFrame(update);
+    requestAnimationFrame(() => { update(); fromRow.scrollToSel(); toRow.scrollToSel(); });
     return box;
   }
 
