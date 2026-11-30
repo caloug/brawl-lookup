@@ -21,15 +21,31 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;min-height:100%}
   body{
-    background:
-      radial-gradient(640px 420px at 50% -8%, rgba(255,45,120,.20), transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, rgba(255,176,32,.08), transparent 55%),
-      radial-gradient(700px 500px at 0% 40%, rgba(90,30,140,.35), transparent 60%),
-      var(--bg);
+    background:var(--bg);
     color:var(--fg);font-family:var(--font);line-height:1.45;-webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
+
+  /* décor de fond : voile violet, halo rose, grille discrète, étoiles qui montent lentement */
+  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    background:
+      radial-gradient(640px 420px at 50% -8%, rgba(255,45,120,.18), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(255,176,32,.07), transparent 55%),
+      linear-gradient(180deg, #23103f, #0c0318 70%)}
+  .bg-fx::before{content:"";position:absolute;left:50%;top:38%;width:800px;height:800px;transform:translate(-50%,-50%);
+    border-radius:50%;background:rgba(255,45,120,.09);filter:blur(120px)}
+  .bg-fx::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:40px 40px;-webkit-mask-image:radial-gradient(circle at center,#000 40%,transparent 80%);mask-image:radial-gradient(circle at center,#000 40%,transparent 80%)}
+  .bg-fx i{position:absolute;top:0;left:0;background:transparent;opacity:.5}
+  .stars-1{width:1px;height:1px;box-shadow:234px 124px #fff,654px 345px #fff,876px 12px #fff,1200px 800px #fff,400px 1500px #fff,1800px 200px #fff,100px 1000px #fff,900px 1900px #fff,500px 600px #fff,1400px 100px #fff,300px 400px #fff,1600px 1200px #fff;
+    animation:animStar 50s linear infinite}
+  .stars-2{width:2px;height:2px;box-shadow:123px 456px #fff,789px 234px #fff,456px 890px #fff,1100px 300px #fff,200px 1200px #fff,1500px 500px #fff,600px 1700px #fff,1300px 900px #fff;
+    animation:animStar 80s linear infinite}
+  @keyframes animStar{from{transform:translateY(0)}to{transform:translateY(-2000px)}}
+  @media (prefers-reduced-motion: reduce){.bg-fx i{animation:none!important}}
+
+  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 20px 80px}
 
   .top{display:flex;align-items:center;gap:10px;padding:18px 2px}
   .top img.badge{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 8px rgba(255,45,120,.35))}
@@ -125,6 +141,7 @@
 </style>
 </head>
 <body>
+  <div class="bg-fx" aria-hidden="true"><i class="stars-1"></i><i class="stars-2"></i></div>
   <div class="wrap">
     <div class="top"><img class="badge" src="assets/logo.svg" alt="Nova Shop" width="40" height="40"><span>· recherche n'importe quel joueur</span></div>
 
