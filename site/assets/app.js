@@ -8,6 +8,7 @@
   const CDN = 'https://cdn.brawlify.com';
   const ICON = (id) => `${CDN}/profile-icons/regular/${id}.png`;
   const BRAWLER = (id) => `${CDN}/brawlers/borderless/${id}.png`;
+  const RANK_ICON = (tier) => `${CDN}/ranked/regular/${tier}.png`;
   const F = (n) => (n == null ? '—' : Number(n).toLocaleString('fr-CH'));
 
   const $ = (id) => document.getElementById(id);
@@ -81,16 +82,16 @@
   // ---- Coût de boost ranked (Mythic I → Pro), selon la grille de tarifs fournie ----
   // Chaque entrée = prix pour passer du rang précédent à celui-ci.
   const RANK_STEPS = [
-    { name: 'MYTHIC I', display: 'Mythic I', price: 0 },
-    { name: 'MYTHIC II', display: 'Mythic II', price: 3 },
-    { name: 'MYTHIC III', display: 'Mythic III', price: 4 },
-    { name: 'LEGENDARY I', display: 'Legendary I', price: 5 },
-    { name: 'LEGENDARY II', display: 'Legendary II', price: 10 },
-    { name: 'LEGENDARY III', display: 'Legendary III', price: 13 },
-    { name: 'MASTERS I', display: 'Masters I', price: 15 },
-    { name: 'MASTERS II', display: 'Masters II', price: 40 },
-    { name: 'MASTERS III', display: 'Masters III', price: 65 },
-    { name: 'PRO', display: 'Pro', price: 140 },
+    { name: 'MYTHIC I', display: 'Mythic I', price: 0, tier: 'Mythic' },
+    { name: 'MYTHIC II', display: 'Mythic II', price: 3, tier: 'Mythic' },
+    { name: 'MYTHIC III', display: 'Mythic III', price: 4, tier: 'Mythic' },
+    { name: 'LEGENDARY I', display: 'Legendary I', price: 5, tier: 'Legendary' },
+    { name: 'LEGENDARY II', display: 'Legendary II', price: 10, tier: 'Legendary' },
+    { name: 'LEGENDARY III', display: 'Legendary III', price: 13, tier: 'Legendary' },
+    { name: 'MASTERS I', display: 'Masters I', price: 15, tier: 'Masters' },
+    { name: 'MASTERS II', display: 'Masters II', price: 40, tier: 'Masters' },
+    { name: 'MASTERS III', display: 'Masters III', price: 65, tier: 'Masters' },
+    { name: 'PRO', display: 'Pro', price: 140, tier: 'Pro' },
   ];
   function rankIndex(name) {
     if (!name) return -1;
@@ -101,43 +102,73 @@
     for (let i = fromIdx + 1; i <= toIdx; i++) total += RANK_STEPS[i].price;
     return total;
   }
+  // Un menu déroulant perso avec l'icône de rang à côté de chaque choix
+  // (un <select> natif ne peut pas afficher d'image dans ses options).
+  function rankField(initialIdx, onChange) {
+    const field = el('div', 'boost-field');
+    const ctrl = el('div', 'boost-sel');
+    ctrl.tabIndex = 0;
+    const icon = img(RANK_ICON(RANK_STEPS[initialIdx].tier), null);
+    const label = el('span', 'boost-sel-label', RANK_STEPS[initialIdx].display);
+    ctrl.append(icon, label, el('span', 'boost-sel-caret', '▾'));
+    field.append(ctrl);
+
+    const menu = el('div', 'boost-menu');
+    const items = RANK_STEPS.map((r, i) => {
+      const item = el('div', 'boost-menu-item' + (i === initialIdx ? ' sel' : ''));
+      item.append(img(RANK_ICON(r.tier), null), el('span', null, r.display));
+      item.onclick = () => {
+        icon.src = RANK_ICON(r.tier);
+        label.textContent = r.display;
+        items.forEach((it, k) => it.classList.toggle('sel', k === i));
+        close();
+        onChange(i);
+      };
+      menu.append(item);
+      return item;
+    });
+    field.append(menu);
+
+    const onDocClick = (e) => { if (!field.contains(e.target)) close(); };
+    const close = () => { menu.classList.remove('open'); field.classList.remove('open'); document.removeEventListener('click', onDocClick); };
+    ctrl.onclick = (e) => {
+      e.stopPropagation();
+      const willOpen = !menu.classList.contains('open');
+      document.querySelectorAll('.boost-menu.open').forEach((m) => { m.classList.remove('open'); m.closest('.boost-field').classList.remove('open'); });
+      if (willOpen) { menu.classList.add('open'); field.classList.add('open'); document.addEventListener('click', onDocClick); }
+    };
+    return field;
+  }
+
   // Construit la section "coût du boost" : deux menus (départ / arrivée) librement modifiables,
   // pré-remplis avec le rang ranked actuel du joueur quand on le connaît.
   function renderBoostCost(p) {
     const currentName = p.rankedRankName || p.currentRankedRankName || p.rankedTierName;
     const detected = rankIndex(currentName);
+    let fromIdx = detected >= 0 ? detected : 0;
+    let toIdx = detected >= 0 && detected < rankIndex('MASTERS I') ? rankIndex('MASTERS I') : RANK_STEPS.length - 1;
 
     const box = el('div', 'boost');
     const pickers = el('div', 'boost-pickers');
-    const fromSel = el('select', 'boost-sel');
-    const toSel = el('select', 'boost-sel');
-    RANK_STEPS.forEach((r, i) => {
-      const o1 = el('option', null, r.display); o1.value = i; fromSel.append(o1);
-      const o2 = el('option', null, r.display); o2.value = i; toSel.append(o2);
-    });
-    fromSel.value = detected >= 0 ? detected : 0;
-    toSel.value = detected >= 0 && detected < rankIndex('MASTERS I') ? rankIndex('MASTERS I') : RANK_STEPS.length - 1;
-
-    const arrow = el('span', 'boost-arrow', '→');
-    pickers.append(fromSel, arrow, toSel);
-    box.append(pickers);
 
     const head = el('div', 'boost-head');
     const priceEl = el('b', null, '0 €');
     head.append(el('span', null, detected >= 0 ? `Détecté : ${RANK_STEPS[detected].display}` : 'Choisis tes rangs'), priceEl);
-    box.append(head);
     const bar = el('div', 'boost-bar');
     const fill = el('div', 'boost-fill'); fill.style.width = '0%';
-    bar.append(fill); box.append(bar);
+    bar.append(fill);
 
     const update = () => {
-      const f = +fromSel.value, t = +toSel.value;
-      if (t <= f) { priceEl.textContent = '—'; fill.style.width = '0%'; return; }
-      priceEl.textContent = boostCost(f, t) + ' €';
-      fill.style.width = Math.round((f / t) * 100) + '%';
+      if (toIdx <= fromIdx) { priceEl.textContent = '—'; fill.style.width = '0%'; return; }
+      priceEl.textContent = boostCost(fromIdx, toIdx) + ' €';
+      fill.style.width = Math.round((fromIdx / toIdx) * 100) + '%';
     };
-    fromSel.onchange = update;
-    toSel.onchange = update;
+
+    const fromField = rankField(fromIdx, (i) => { fromIdx = i; update(); });
+    const toField = rankField(toIdx, (i) => { toIdx = i; update(); });
+    pickers.append(fromField, el('span', 'boost-arrow', '→'), toField);
+
+    box.append(pickers, head, bar);
     requestAnimationFrame(update);
     return box;
   }
