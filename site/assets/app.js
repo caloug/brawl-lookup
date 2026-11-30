@@ -101,24 +101,44 @@
     for (let i = fromIdx + 1; i <= toIdx; i++) total += RANK_STEPS[i].price;
     return total;
   }
-  // Construit la section "coût du boost" si on connaît le rang ranked actuel du joueur.
+  // Construit la section "coût du boost" : deux menus (départ / arrivée) librement modifiables,
+  // pré-remplis avec le rang ranked actuel du joueur quand on le connaît.
   function renderBoostCost(p) {
     const currentName = p.rankedRankName || p.currentRankedRankName || p.rankedTierName;
-    const idx = rankIndex(currentName);
-    if (idx < 0) return null; // rang non reconnu ou information absente : on n'invente rien
-    const targetIdx = idx < RANK_STEPS.length - 1 ? (idx < rankIndex('MASTERS I') ? rankIndex('MASTERS I') : RANK_STEPS.length - 1) : -1;
-    if (targetIdx < 0 || targetIdx <= idx) return null; // déjà au rang maximum (Pro)
-    const target = RANK_STEPS[targetIdx];
-    const cost = boostCost(idx, targetIdx);
+    const detected = rankIndex(currentName);
+
     const box = el('div', 'boost');
+    const pickers = el('div', 'boost-pickers');
+    const fromSel = el('select', 'boost-sel');
+    const toSel = el('select', 'boost-sel');
+    RANK_STEPS.forEach((r, i) => {
+      const o1 = el('option', null, r.display); o1.value = i; fromSel.append(o1);
+      const o2 = el('option', null, r.display); o2.value = i; toSel.append(o2);
+    });
+    fromSel.value = detected >= 0 ? detected : 0;
+    toSel.value = detected >= 0 && detected < rankIndex('MASTERS I') ? rankIndex('MASTERS I') : RANK_STEPS.length - 1;
+
+    const arrow = el('span', 'boost-arrow', '→');
+    pickers.append(fromSel, arrow, toSel);
+    box.append(pickers);
+
     const head = el('div', 'boost-head');
-    head.append(el('span', null, `De ${RANK_STEPS[idx].display} à ${target.display}`));
-    head.append(el('b', null, cost + ' €'));
+    const priceEl = el('b', null, '0 €');
+    head.append(el('span', null, detected >= 0 ? `Détecté : ${RANK_STEPS[detected].display}` : 'Choisis tes rangs'), priceEl);
     box.append(head);
     const bar = el('div', 'boost-bar');
     const fill = el('div', 'boost-fill'); fill.style.width = '0%';
     bar.append(fill); box.append(bar);
-    requestAnimationFrame(() => { fill.style.width = Math.round((idx / targetIdx) * 100) + '%'; });
+
+    const update = () => {
+      const f = +fromSel.value, t = +toSel.value;
+      if (t <= f) { priceEl.textContent = '—'; fill.style.width = '0%'; return; }
+      priceEl.textContent = boostCost(f, t) + ' €';
+      fill.style.width = Math.round((f / t) * 100) + '%';
+    };
+    fromSel.onchange = update;
+    toSel.onchange = update;
+    requestAnimationFrame(update);
     return box;
   }
 
@@ -150,11 +170,8 @@
     countUp(trophyStat.querySelector('b'), p.trophies, 900);
     countUp(totalStat.querySelector('b'), allBrawlers.length, 900);
 
-    const boost = renderBoostCost(p);
-    if (boost) {
-      result.append(el('h2', 'sec', 'Coût de boost ranked'));
-      result.append(boost);
-    }
+    result.append(el('h2', 'sec', 'Coût de boost ranked'));
+    result.append(renderBoostCost(p));
 
     if (p11.length) {
       result.append(el('h2', 'sec', `Ses brawlers Power 11`));
