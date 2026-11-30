@@ -7,6 +7,7 @@
 <meta name="description" content="Entre n'importe quel tag Brawl Stars et vois combien de brawlers Power 11 il a.">
 <meta name="theme-color" content="#120a24">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://cdn.brawlify.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,13 +19,20 @@
     --font: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     --font-head: "Lilita One", var(--font);
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;min-height:100%}
+  html{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+  html::-webkit-scrollbar{width:10px}
+  html::-webkit-scrollbar-track{background:transparent}
+  html::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid var(--bg)}
   body{
     background:var(--bg);
     color:var(--fg);font-family:var(--font);line-height:1.45;-webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+  button,.boost-chip,.recent button{touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--accent-t);outline-offset:2px}
 
   /* décor de fond : voile violet, halo rose, grille discrète, étoiles qui montent lentement */
   .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
@@ -51,9 +59,9 @@
   .top img.badge{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 8px rgba(255,45,120,.35))}
   .top span{color:var(--muted);font-size:13px}
 
-  .hero{text-align:center;padding:30px 10px 28px}
+  .hero{text-align:center;padding:30px 10px 28px;animation:rise .4s ease both}
   .hero .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.3em;font-size:11.5px;text-transform:uppercase;margin:0 0 12px}
-  .hero h1{font-family:var(--font-head);font-weight:400;font-size:clamp(28px,7.5vw,42px);margin:0 0 12px;letter-spacing:-.01em;line-height:1.14}
+  .hero h1{font-family:var(--font-head);font-weight:400;font-size:clamp(28px,7.5vw,42px);margin:0 0 12px;letter-spacing:-.01em;line-height:1.14;text-wrap:balance}
   .hero p{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:420px}
 
   form.search{display:flex;gap:8px;margin:28px auto 0;max-width:420px}
@@ -69,8 +77,9 @@
 
   .recent{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:16px 0 0}
   .recent button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:9999px;padding:7px 14px;
-    font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s}
+    font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s,transform .1s}
   .recent button:hover{border-color:var(--accent);color:var(--accent)}
+  .recent button:active{transform:scale(.95)}
 
   .msg{text-align:center;color:var(--muted);padding:40px 16px;font-size:14.5px}
   .msg.err{color:var(--accent-t)}
@@ -80,7 +89,7 @@
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
   .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;
-    padding:26px;margin-top:4px;animation:rise .35s ease both}
+    padding:26px;margin-top:4px;animation:rise .35s ease both;box-shadow:0 20px 50px -28px rgba(0,0,0,.65)}
   .pcard{display:flex;align-items:center;gap:16px}
   .pcard img.ic{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);flex:none;background:#111}
   .pcard .nm{font-family:var(--font-head);font-weight:400;font-size:19px;letter-spacing:.005em;word-break:break-word}
@@ -90,6 +99,8 @@
 
   .spotlight{display:flex;align-items:center;gap:26px;margin-top:24px;flex-wrap:wrap}
   .ring-box{position:relative;width:140px;height:140px;flex:none;margin:0 auto}
+  .ring-box::before{content:"";position:absolute;inset:-14px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,45,120,.16),transparent 70%);z-index:-1}
   .ring-box svg{width:100%;height:100%;transform:rotate(-90deg)}
   .ring-box circle{fill:none;stroke-width:11}
   .ring-box .track{stroke:var(--line)}
@@ -104,12 +115,15 @@
   .side-stat b{font-family:var(--font-head);font-weight:400;font-size:19px}
   .side-stat span{color:var(--muted);font-size:12px;font-weight:600}
 
-  h2.sec{font-family:var(--font-head);font-weight:400;font-size:15px;letter-spacing:.02em;margin:28px 2px 14px}
+  h2.sec{font-family:var(--font-head);font-weight:400;font-size:15px;letter-spacing:.02em;margin:28px 2px 14px;
+    display:flex;align-items:center;gap:10px}
+  h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
   .brawlers{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;animation:rise .4s ease both .05s}
   .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);
     border-radius:14px;padding:10px 12px;transition:transform .15s,border-color .15s}
   .brawler:hover{transform:translateY(-2px);border-color:var(--accent-t)}
+  .brawler:active{transform:translateY(0) scale(.97)}
   .brawler.p11{border-color:rgba(255,45,120,.5)}
   .brawler img{width:36px;height:36px;flex:none}
   .brawler .bn{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -122,8 +136,9 @@
   .boost-row::-webkit-scrollbar-track{background:transparent}
   .boost-row::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
   .boost-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 11px;border-radius:12px;
-    border:1px solid var(--line);background:var(--panel2);cursor:pointer;min-width:64px;transition:border-color .15s,background .15s}
+    border:1px solid var(--line);background:var(--panel2);cursor:pointer;min-width:64px;transition:border-color .15s,background .15s,transform .1s}
   .boost-chip:hover{border-color:var(--accent-t)}
+  .boost-chip:active{transform:scale(.95)}
   .boost-chip img{width:26px;height:26px;border-radius:6px;background:#000}
   .boost-chip span{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
   .boost-chip.sel{border-color:var(--accent);background:var(--accent-dim)}
@@ -159,7 +174,7 @@
 
     <div id="result"></div>
 
-    <p class="foot">Données officielles Brawl Stars via l'API Supercell · <a href="https://github.com/" id="repoLink" target="_blank" rel="noopener">code source</a></p>
+    <p class="foot">Données officielles Brawl Stars via l'API Supercell · <a href="https://github.com/caloug/brawl-lookup" id="repoLink" target="_blank" rel="noopener">code source</a></p>
   </div>
 
   <!-- Étape 5 du README : remplace l'adresse ci-dessous par celle de ton Worker Cloudflare -->

@@ -108,11 +108,16 @@
     const row = el('div', 'boost-row');
     const chips = RANK_STEPS.map((r, i) => {
       const chip = el('div', 'boost-chip' + (i === selectedIdx ? ' sel' : ''));
+      chip.tabIndex = 0;
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('aria-label', r.display);
       chip.append(img(RANK_ICON(r.tier), null), el('span', null, r.display));
-      chip.onclick = () => {
+      const pick = () => {
         chips.forEach((c, k) => c.classList.toggle('sel', k === i));
         onChange(i);
       };
+      chip.onclick = pick;
+      chip.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
       row.append(chip);
       return chip;
     });
