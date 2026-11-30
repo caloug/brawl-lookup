@@ -7,75 +7,102 @@
 <meta name="description" content="Entre n'importe quel tag Brawl Stars et vois combien de brawlers Power 11 il a.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://cdn.brawlify.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000; --panel:#0a0a0c; --line:#1c1c20; --fg:#f5f5f7; --muted:#a1a1aa;
-    --accent:#ef233c; --accent-t:#ff6b81; --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    --bg:#060608; --panel:#101013; --panel2:#15151a; --line:#232329; --fg:#f5f5f7; --muted:#92929c;
+    --accent:#ef233c; --accent-t:#ff6b81; --accent-dim:rgba(239,35,60,.14);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     --font-head: "Manrope", var(--font);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font);min-height:100%}
-  body{line-height:1.45;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    background:
+      radial-gradient(640px 420px at 50% -8%, rgba(239,35,60,.16), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(239,35,60,.06), transparent 55%),
+      var(--bg);
+    color:var(--fg);font-family:var(--font);line-height:1.45;-webkit-font-smoothing:antialiased;
+  }
   a{color:inherit}
-  .wrap{max-width:720px;margin:0 auto;padding:0 18px 70px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
 
-  .top{display:flex;align-items:center;gap:10px;padding:18px 4px}
-  .top .dmk{width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:3px;flex:none}
+  .top{display:flex;align-items:center;gap:10px;padding:22px 2px}
+  .top .dmk{width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:4px;flex:none;
+    box-shadow:0 0 18px rgba(239,35,60,.55)}
   .top b{font-family:var(--font-head);font-weight:800;font-size:16px;letter-spacing:-.01em}
   .top span{color:var(--muted);font-size:13px}
 
-  .hero{text-align:center;padding:38px 10px 26px}
-  .hero .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.28em;font-size:12px;text-transform:uppercase;margin:0 0 10px}
-  .hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,8vw,46px);margin:0 0 10px;letter-spacing:-.02em}
-  .hero p{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:440px}
+  .hero{text-align:center;padding:30px 10px 28px}
+  .hero .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.3em;font-size:11.5px;text-transform:uppercase;margin:0 0 12px}
+  .hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,8vw,46px);margin:0 0 12px;letter-spacing:-.025em;line-height:1.08}
+  .hero p{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:420px}
 
-  form.search{display:flex;gap:8px;margin:26px auto 0;max-width:420px}
-  .search input{flex:1;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);
-    font-size:16px;padding:0 16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
-  .search input::placeholder{color:#6b6b72;text-transform:none;font-weight:500;letter-spacing:normal}
-  .search input:focus{outline:none;border-color:var(--accent)}
-  .search button{height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:800;
-    font-size:14.5px;cursor:pointer;white-space:nowrap}
-  .search button:disabled{opacity:.6;cursor:default}
-  .search button:hover:not(:disabled){filter:brightness(1.08)}
+  form.search{display:flex;gap:8px;margin:28px auto 0;max-width:420px}
+  .search input{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);
+    font-size:16px;padding:0 18px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;transition:border-color .15s,box-shadow .15s}
+  .search input::placeholder{color:#64646c;text-transform:none;font-weight:500;letter-spacing:normal}
+  .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+  .search button{height:52px;padding:0 22px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-weight:800;
+    font-family:var(--font-head);font-size:14.5px;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}
+  .search button:disabled{opacity:.55;cursor:default}
+  .search button:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+  .search button:active:not(:disabled){transform:translateY(0)}
 
-  .recent{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 0}
-  .recent button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:9999px;padding:6px 12px;
-    font-size:12.5px;font-weight:700;cursor:pointer}
+  .recent{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:16px 0 0}
+  .recent button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:9999px;padding:7px 14px;
+    font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s}
   .recent button:hover{border-color:var(--accent);color:var(--accent)}
 
-  .msg{text-align:center;color:var(--muted);padding:30px 16px;font-size:14.5px}
+  .msg{text-align:center;color:var(--muted);padding:40px 16px;font-size:14.5px}
   .msg.err{color:var(--accent-t)}
-  .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);
-    margin:0 auto 14px;animation:spin .8s linear infinite}
+  .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);
+    margin:0 auto 16px;animation:spin .75s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;
+    padding:26px;margin-top:4px;animation:rise .35s ease both}
   .pcard{display:flex;align-items:center;gap:16px}
-  .pcard img.ic{width:72px;height:72px;border-radius:50%;border:2px solid var(--line);flex:none;background:#111}
-  .pcard .nm{font-family:var(--font-head);font-weight:800;font-size:20px;letter-spacing:-.01em;word-break:break-word}
-  .pcard .tag{color:var(--muted);font-size:13px;font-weight:600}
-  .pcard .club{color:var(--muted);font-size:13px;margin-top:4px}
+  .pcard img.ic{width:64px;height:64px;border-radius:50%;border:2px solid var(--line);flex:none;background:#111}
+  .pcard .nm{font-family:var(--font-head);font-weight:800;font-size:19px;letter-spacing:-.01em;word-break:break-word}
+  .pcard .tag{color:var(--muted);font-size:12.5px;font-weight:600}
+  .pcard .club{color:var(--muted);font-size:12.5px;margin-top:3px}
   .pcard .club b{color:var(--fg)}
 
-  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-  .stat-grid.two{grid-template-columns:repeat(2,1fr)}
-  @media (max-width:520px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
-  .stat{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:12px}
-  .stat b{display:block;font-family:var(--font-head);font-weight:800;font-size:19px}
-  .stat span{color:var(--muted);font-size:11.5px}
+  .spotlight{display:flex;align-items:center;gap:26px;margin-top:24px;flex-wrap:wrap}
+  .ring-box{position:relative;width:140px;height:140px;flex:none;margin:0 auto}
+  .ring-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-box circle{fill:none;stroke-width:11}
+  .ring-box .track{stroke:var(--line)}
+  .ring-box .bar{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:0 1000;transition:stroke-dasharray 1s cubic-bezier(.2,.9,.2,1)}
+  .ring-box .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-box .num b{font-family:var(--font-head);font-weight:800;font-size:34px;line-height:1}
+  .ring-box .num span{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 
-  h2.sec{font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.02em;margin:26px 0 12px}
+  .side-stats{display:flex;flex-direction:column;gap:10px;flex:1;min-width:160px}
+  .side-stat{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .side-stat b{font-family:var(--font-head);font-weight:800;font-size:20px}
+  .side-stat span{color:var(--muted);font-size:12px;font-weight:600}
 
-  .brawlers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-  .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
-  .brawler.p11{border-color:var(--accent)}
-  .brawler img{width:34px;height:34px;flex:none}
+  h2.sec{font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.01em;margin:28px 2px 14px}
+
+  .brawlers{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;animation:rise .4s ease both .05s}
+  .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);
+    border-radius:14px;padding:10px 12px;transition:transform .15s,border-color .15s}
+  .brawler:hover{transform:translateY(-2px);border-color:var(--accent-t)}
+  .brawler.p11{border-color:rgba(239,35,60,.45)}
+  .brawler img{width:36px;height:36px;flex:none}
   .brawler .bn{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brawler .bt{color:var(--muted);font-size:11px}
+  .brawler .bt{color:var(--muted);font-size:11px;margin-top:1px}
 
-  .foot{text-align:center;color:#55555c;font-size:12px;margin-top:40px}
+  .foot{text-align:center;color:#55555c;font-size:12px;margin-top:46px}
   .foot a{color:#7a7a82}
+
+  @media (max-width:420px){.spotlight{justify-content:center}.side-stats{width:100%}}
 </style>
 </head>
 <body>

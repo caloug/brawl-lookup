@@ -43,6 +43,41 @@
   const showMsg = (text, isErr) => { result.replaceChildren(); const p = el('p', 'msg' + (isErr ? ' err' : ''), text); result.append(p); };
   const showLoading = () => { result.replaceChildren(); const w = el('div', 'msg'); w.append(el('div', 'spin'), el('div', null, 'Recherche en cours…')); result.append(w); };
 
+  const REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Anime un nombre de 0 vers sa valeur finale (respecte prefers-reduced-motion).
+  function countUp(node, to, ms = 900) {
+    if (REDUCE_MOTION || !to) { node.textContent = F(to); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms);
+      const eased = 1 - Math.pow(1 - k, 3);
+      node.textContent = F(Math.round(to * eased));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function ring(count, total) {
+    const box = el('div', 'ring-box');
+    const pct = total ? count / total : 0;
+    const r = 54, c = 2 * Math.PI * r;
+    box.innerHTML = `<svg viewBox="0 0 128 128">
+      <circle class="track" cx="64" cy="64" r="${r}"></circle>
+      <circle class="bar" cx="64" cy="64" r="${r}" style="stroke-dasharray:${c}"></circle>
+    </svg>`;
+    const num = el('div', 'num');
+    const big = el('b', null, '0');
+    num.append(big, el('span', null, 'Power 11'));
+    box.append(num);
+    requestAnimationFrame(() => {
+      const bar = box.querySelector('.bar');
+      bar.style.strokeDasharray = `${c * pct} ${c}`;
+    });
+    countUp(big, count, 1000);
+    return box;
+  }
+
   function renderPlayer(p) {
     result.replaceChildren();
     const card = el('div', 'card');
@@ -58,17 +93,21 @@
 
     const allBrawlers = Array.isArray(p.brawlers) ? p.brawlers : [];
     const p11 = allBrawlers.filter((b) => b.power === 11);
-    const stats = [
-      ['Trophées', p.trophies],
-      ['Power 11', allBrawlers.length ? `${p11.length} / ${allBrawlers.length}` : null],
-    ];
-    const sg = el('div', 'stat-grid two');
-    stats.forEach(([lbl, v]) => { const s = el('div', 'stat'); s.append(el('b', null, v == null ? '—' : (typeof v === 'string' ? v : F(v))), el('span', null, lbl)); sg.append(s); });
-    card.append(sg);
+
+    const spot = el('div', 'spotlight');
+    spot.append(ring(p11.length, allBrawlers.length));
+    const side = el('div', 'side-stats');
+    const trophyStat = el('div', 'side-stat'); trophyStat.append(el('b', null, '0'), el('span', null, 'Trophées'));
+    const totalStat = el('div', 'side-stat'); totalStat.append(el('b', null, '0'), el('span', null, 'Brawlers débloqués'));
+    side.append(trophyStat, totalStat);
+    spot.append(side);
+    card.append(spot);
     result.append(card);
+    countUp(trophyStat.querySelector('b'), p.trophies, 900);
+    countUp(totalStat.querySelector('b'), allBrawlers.length, 900);
 
     if (p11.length) {
-      result.append(el('h2', 'sec', `Brawlers Power 11 (${p11.length})`));
+      result.append(el('h2', 'sec', `Ses brawlers Power 11`));
       const grid = el('div', 'brawlers');
       [...p11].sort((a, b) => b.trophies - a.trophies).forEach((b) => {
         const row = el('div', 'brawler p11');
