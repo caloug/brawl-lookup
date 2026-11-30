@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brawl Lookup — cherche n'importe quel joueur</title>
+<meta name="description" content="Entre n'importe quel tag Brawl Stars et vois son profil : trophées, brawlers, derniers combats.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://cdn.brawlify.com">
+<style>
+  :root{
+    --bg:#000; --panel:#0a0a0c; --line:#1c1c20; --fg:#f5f5f7; --muted:#a1a1aa;
+    --accent:#ef233c; --accent-t:#ff6b81; --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    --font-head: "Manrope", var(--font);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font);min-height:100%}
+  body{line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px 70px}
+
+  .top{display:flex;align-items:center;gap:10px;padding:18px 4px}
+  .top .dmk{width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:3px;flex:none}
+  .top b{font-family:var(--font-head);font-weight:800;font-size:16px;letter-spacing:-.01em}
+  .top span{color:var(--muted);font-size:13px}
+
+  .hero{text-align:center;padding:38px 10px 26px}
+  .hero .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.28em;font-size:12px;text-transform:uppercase;margin:0 0 10px}
+  .hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(30px,8vw,46px);margin:0 0 10px;letter-spacing:-.02em}
+  .hero p{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:440px}
+
+  form.search{display:flex;gap:8px;margin:26px auto 0;max-width:420px}
+  .search input{flex:1;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);
+    font-size:16px;padding:0 16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+  .search input::placeholder{color:#6b6b72;text-transform:none;font-weight:500;letter-spacing:normal}
+  .search input:focus{outline:none;border-color:var(--accent)}
+  .search button{height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:800;
+    font-size:14.5px;cursor:pointer;white-space:nowrap}
+  .search button:disabled{opacity:.6;cursor:default}
+  .search button:hover:not(:disabled){filter:brightness(1.08)}
+
+  .recent{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 0}
+  .recent button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:9999px;padding:6px 12px;
+    font-size:12.5px;font-weight:700;cursor:pointer}
+  .recent button:hover{border-color:var(--accent);color:var(--accent)}
+
+  .msg{text-align:center;color:var(--muted);padding:30px 16px;font-size:14.5px}
+  .msg.err{color:var(--accent-t)}
+  .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);
+    margin:0 auto 14px;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
+  .pcard{display:flex;align-items:center;gap:16px}
+  .pcard img.ic{width:72px;height:72px;border-radius:50%;border:2px solid var(--line);flex:none;background:#111}
+  .pcard .nm{font-family:var(--font-head);font-weight:800;font-size:20px;letter-spacing:-.01em;word-break:break-word}
+  .pcard .tag{color:var(--muted);font-size:13px;font-weight:600}
+  .pcard .club{color:var(--muted);font-size:13px;margin-top:4px}
+  .pcard .club b{color:var(--fg)}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  @media (max-width:520px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:12px}
+  .stat b{display:block;font-family:var(--font-head);font-weight:800;font-size:19px}
+  .stat span{color:var(--muted);font-size:11.5px}
+
+  h2.sec{font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.02em;margin:26px 0 12px}
+
+  .brawlers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+  .brawler img{width:34px;height:34px;flex:none}
+  .brawler .bn{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brawler .bt{color:var(--muted);font-size:11px}
+
+  .battles{display:flex;flex-direction:column;gap:8px}
+  .battle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .battle img{width:30px;height:30px;border-radius:50%;flex:none;background:#111}
+  .battle .bm{flex:1;min-width:0}
+  .battle .bm b{display:block;font-size:13px;font-weight:700}
+  .battle .bm span{color:var(--muted);font-size:11.5px}
+  .battle .res{font-weight:800;font-size:13px;flex:none}
+  .battle .res.win{color:#39d98a}
+  .battle .res.loss{color:var(--accent-t)}
+  .battle .res.draw{color:var(--muted)}
+
+  .foot{text-align:center;color:#55555c;font-size:12px;margin-top:40px}
+  .foot a{color:#7a7a82}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top"><div class="dmk"></div><b>Brawl Lookup</b><span>· recherche n'importe quel joueur</span></div>
+
+    <section class="hero" id="hero">
+      <p class="eyebrow">Brawl Stars</p>
+      <h1>Cherche n'importe quel joueur</h1>
+      <p>Entre un tag et vois son profil : trophées, brawlers, derniers combats — en direct.</p>
+      <form class="search" id="searchForm">
+        <input id="tagInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+          placeholder="#XXXXXXX" aria-label="Tag Brawl Stars">
+        <button type="submit" id="searchBtn">Chercher</button>
+      </form>
+      <div class="recent" id="recent" hidden></div>
+    </section>
+
+    <div id="result"></div>
+
+    <p class="foot">Données officielles Brawl Stars via l'API Supercell · <a href="https://github.com/" id="repoLink" target="_blank" rel="noopener">code source</a></p>
+  </div>
+
+  <!-- Étape 5 du README : remplace l'adresse ci-dessous par celle de ton Worker Cloudflare -->
+  <script>window.BS_WORKER_URL = 'https://bs-lookup.YOUR-SUBDOMAIN.workers.dev';</script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

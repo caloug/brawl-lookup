@@ -1,0 +1,7 @@
+name = "bs-lookup"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Le secret BS_API_KEY n'est PAS mis ici : il se configure avec
+#   wrangler secret put BS_API_KEY
+# (voir README.md pour la marche à suivre complète)
