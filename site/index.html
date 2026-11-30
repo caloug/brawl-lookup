@@ -58,6 +58,14 @@
   .top{display:flex;align-items:center;gap:10px;padding:18px 2px}
   .top img.badge{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 8px rgba(255,45,120,.35))}
   .top span{color:var(--muted);font-size:13px}
+  .discord-btn{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--fg);border-radius:9999px;padding:8px 14px 8px 12px;font-size:12.5px;font-weight:800;
+    text-decoration:none;transition:border-color .15s,transform .1s,background .15s}
+  .discord-btn svg{width:17px;height:17px;flex:none;fill:#8ea1ff}
+  .discord-btn:hover{border-color:#5865F2;background:rgba(88,101,242,.14)}
+  .discord-btn:active{transform:scale(.95)}
+  .discord-btn span{white-space:nowrap}
+  @media (max-width:360px){.discord-btn span{display:none}.discord-btn{padding:8px}}
 
   .hero{text-align:center;padding:30px 10px 28px;animation:rise .4s ease both}
   .hero .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.3em;font-size:11.5px;text-transform:uppercase;margin:0 0 12px}
@@ -158,7 +166,14 @@
 <body>
   <div class="bg-fx" aria-hidden="true"><i class="stars-1"></i><i class="stars-2"></i></div>
   <div class="wrap">
-    <div class="top"><img class="badge" src="assets/logo.svg" alt="Nova Shop" width="40" height="40"><span>· recherche n'importe quel joueur</span></div>
+    <div class="top">
+      <img class="badge" src="assets/logo.svg" alt="Nova Shop" width="40" height="40">
+      <span>· recherche n'importe quel joueur</span>
+      <a class="discord-btn" href="https://discord.gg/vwY2eKMbf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.3 5.4C18.8 4.7 17.2 4.2 15.6 4c-.2.4-.4.8-.6 1.3-1.7-.3-3.5-.3-5.2 0-.2-.4-.4-.9-.6-1.3-1.6.3-3.2.7-4.7 1.4C1.6 9 1 12.5 1.3 16c1.8 1.3 3.5 2.1 5.2 2.6.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.7-.9.1-.1.3-.2.4-.3 3.3 1.5 6.9 1.5 10.2 0 .1.1.3.2.4.3-.5.3-1.1.6-1.7.9.3.7.7 1.3 1.1 1.9 1.7-.5 3.4-1.3 5.2-2.6.4-4.1-.7-7.5-2.9-10.6ZM8.8 13.9c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.8 1 1.8 2.1-.8 2.1-1.8 2.1Zm6.4 0c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.8 1 1.8 2.1-.8 2.1-1.8 2.1Z"/></svg>
+        <span>Discord</span>
+      </a>
+    </div>
 
     <section class="hero" id="hero">
       <p class="eyebrow">Brawl Stars</p>
