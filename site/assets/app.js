@@ -135,7 +135,11 @@
       e.stopPropagation();
       const willOpen = !menu.classList.contains('open');
       document.querySelectorAll('.boost-menu.open').forEach((m) => { m.classList.remove('open'); m.closest('.boost-field').classList.remove('open'); });
-      if (willOpen) { menu.classList.add('open'); field.classList.add('open'); document.addEventListener('click', onDocClick); }
+      if (willOpen) {
+        menu.classList.add('open'); field.classList.add('open'); document.addEventListener('click', onDocClick);
+        const sel = menu.querySelector('.boost-menu-item.sel');
+        if (sel) sel.scrollIntoView({ block: 'center' });
+      }
     };
     return field;
   }

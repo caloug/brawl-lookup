@@ -110,9 +110,14 @@
   .boost-sel-caret{color:var(--muted);font-size:10px;flex:none;transition:transform .15s}
   .boost-field.open .boost-sel-caret{transform:rotate(180deg)}
   .boost-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:var(--panel2);
-    border:1px solid var(--line);border-radius:12px;padding:6px;max-height:260px;overflow-y:auto;
-    box-shadow:0 14px 34px rgba(0,0,0,.45);display:none}
+    border:1px solid var(--line);border-radius:12px;padding:6px;max-height:234px;overflow-y:auto;overflow-x:hidden;
+    box-shadow:0 14px 34px rgba(0,0,0,.45);display:none;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .boost-menu.open{display:block}
+  .boost-menu::-webkit-scrollbar{width:7px}
+  .boost-menu::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+  .boost-menu::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+  .boost-menu::-webkit-scrollbar-thumb:hover{background:#34343c}
   .boost-menu-item{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
   .boost-menu-item:hover{background:var(--accent-dim)}
   .boost-menu-item img{width:22px;height:22px;flex:none;border-radius:5px;background:#000}
