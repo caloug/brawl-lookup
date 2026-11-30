@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brawl Lookup — cherche n'importe quel joueur</title>
 <meta name="description" content="Entre n'importe quel tag Brawl Stars et vois combien de brawlers Power 11 il a.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#120a24">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.brawlify.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#060608; --panel:#101013; --panel2:#15151a; --line:#232329; --fg:#f5f5f7; --muted:#92929c;
-    --accent:#ef233c; --accent-t:#ff6b81; --accent-dim:rgba(239,35,60,.14);
+    --bg:#0c0318; --panel:#1a0f2e; --panel2:#221539; --line:#3a2458; --fg:#f5f1ff; --muted:#a699c4;
+    --accent:#ff2d78; --accent-t:#ffb020; --accent-dim:rgba(255,45,120,.16);
     --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     --font-head: "Manrope", var(--font);
   }
@@ -22,8 +22,9 @@
   html,body{margin:0;padding:0;min-height:100%}
   body{
     background:
-      radial-gradient(640px 420px at 50% -8%, rgba(239,35,60,.16), transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, rgba(239,35,60,.06), transparent 55%),
+      radial-gradient(640px 420px at 50% -8%, rgba(255,45,120,.20), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(255,176,32,.08), transparent 55%),
+      radial-gradient(700px 500px at 0% 40%, rgba(90,30,140,.35), transparent 60%),
       var(--bg);
     color:var(--fg);font-family:var(--font);line-height:1.45;-webkit-font-smoothing:antialiased;
   }
@@ -31,7 +32,7 @@
   .wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
 
   .top{display:flex;align-items:center;gap:10px;padding:18px 2px}
-  .top img.badge{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 8px rgba(239,35,60,.3))}
+  .top img.badge{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 8px rgba(255,45,120,.35))}
   .top span{color:var(--muted);font-size:13px}
 
   .hero{text-align:center;padding:30px 10px 28px}
@@ -93,7 +94,7 @@
   .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);
     border-radius:14px;padding:10px 12px;transition:transform .15s,border-color .15s}
   .brawler:hover{transform:translateY(-2px);border-color:var(--accent-t)}
-  .brawler.p11{border-color:rgba(239,35,60,.45)}
+  .brawler.p11{border-color:rgba(255,45,120,.5)}
   .brawler img{width:36px;height:36px;flex:none}
   .brawler .bn{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brawler .bt{color:var(--muted);font-size:11px;margin-top:1px}

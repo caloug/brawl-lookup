@@ -1,68 +1,102 @@
-<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="bg" cx="38%" cy="28%" r="80%">
-      <stop offset="0%" stop-color="#2a2a33"/>
-      <stop offset="55%" stop-color="#17171c"/>
-      <stop offset="100%" stop-color="#0a0a0d"/>
+    <radialGradient id="bg" cx="50%" cy="34%" r="75%">
+      <stop offset="0%" stop-color="#5a1f8c"/>
+      <stop offset="55%" stop-color="#2a0a4a"/>
+      <stop offset="100%" stop-color="#0c0318"/>
     </radialGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3a3a44"/>
-      <stop offset="50%" stop-color="#0c0c0f"/>
-      <stop offset="100%" stop-color="#1c1c22"/>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffc268"/>
+      <stop offset="100%" stop-color="#ff8a1e"/>
     </linearGradient>
-    <linearGradient id="gem" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ff8fa3"/>
-      <stop offset="45%" stop-color="#ef233c"/>
-      <stop offset="100%" stop-color="#b3122a"/>
+    <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffefc0"/>
+      <stop offset="100%" stop-color="#ffb020"/>
     </linearGradient>
     <linearGradient id="brawlFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#ffd7dd"/>
-      <stop offset="100%" stop-color="#ff8fa3"/>
+      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffaed3"/>
     </linearGradient>
     <linearGradient id="lookupFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffe9a8"/>
-      <stop offset="50%" stop-color="#ffc23d"/>
+      <stop offset="55%" stop-color="#ffc23d"/>
       <stop offset="100%" stop-color="#ff8a1e"/>
     </linearGradient>
-    <radialGradient id="gloss" cx="50%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity=".16"/>
+    <linearGradient id="lineP" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2d78" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ff2d78" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="lineO" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb020" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffb020" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="lineP_r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2d78" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#ff2d78" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lineO_r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb020" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#ffb020" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gloss" cx="50%" cy="14%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".55"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".5"/>
     </filter>
   </defs>
 
-  <!-- bezel -->
-  <circle cx="100" cy="100" r="97" fill="url(#rim)"/>
-  <circle cx="100" cy="100" r="88" fill="url(#bg)"/>
-  <circle cx="100" cy="100" r="88" fill="none" stroke="#ef233c" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="4" y="4" width="504" height="504" rx="118" fill="url(#bg)"/>
+  <rect x="4" y="4" width="504" height="504" rx="118" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/>
 
-  <!-- sparkles -->
-  <g fill="#fff">
-    <path d="M38 48 l3.4 8.2 8.2 3.4 -8.2 3.4 -3.4 8.2 -3.4 -8.2 -8.2 -3.4 8.2 -3.4 Z" opacity=".9"/>
-    <path d="M166 66 l2.6 6.2 6.2 2.6 -6.2 2.6 -2.6 6.2 -2.6 -6.2 -6.2 -2.6 6.2 -2.6 Z" opacity=".85"/>
-    <path d="M162 142 l2 4.8 4.8 2 -4.8 2 -2 4.8 -2 -4.8 -4.8 -2 4.8 -2 Z" opacity=".8"/>
-    <circle cx="52" cy="150" r="2.6" opacity=".8"/>
-    <circle cx="146" cy="40" r="2" opacity=".7"/>
+  <!-- speed lines -->
+  <g stroke-linecap="round">
+    <rect x="-30" y="148" width="150" height="12" rx="6" fill="url(#lineP)" transform="rotate(-18 45 154)"/>
+    <rect x="-20" y="192" width="110" height="9" rx="4.5" fill="url(#lineO)" transform="rotate(-18 35 196)"/>
+    <rect x="392" y="148" width="150" height="12" rx="6" fill="url(#lineO_r)" transform="rotate(18 467 154)"/>
+    <rect x="422" y="192" width="110" height="9" rx="4.5" fill="url(#lineP_r)" transform="rotate(18 477 196)"/>
   </g>
 
-  <!-- gem / mark -->
-  <g filter="url(#soft)">
-    <rect x="85" y="33" width="30" height="30" rx="7" fill="url(#gem)" transform="rotate(45 100 48)"/>
-    <path d="M91 42 q9 -10 18 0 q-9 7 -18 0 Z" fill="#fff" opacity=".35"/>
+  <!-- starburst -->
+  <path filter="url(#soft)" fill="url(#star)" stroke="#2a0a18" stroke-width="7" stroke-linejoin="round"
+    d="M256,70 L275.9,122.0 L326.7,99.3 L304.0,150.1 L356,170 L304.0,189.9 L326.7,240.7 L275.9,218.0 L256,270 L236.1,218.0 L185.3,240.7 L208.0,189.9 L156,170 L208.0,150.1 L185.3,99.3 L236.1,122.0 Z"/>
+
+  <!-- crown -->
+  <g filter="url(#soft)" stroke="#5a2a00" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#crown)" d="M196,186 L196,136 L227,160 L256,104 L285,160 L316,136 L316,186 Z"/>
+    <rect x="193" y="183" width="126" height="26" rx="7" fill="#ff2d78"/>
+  </g>
+  <circle cx="196" cy="136" r="10" fill="#ff2d78" stroke="#5a2a00" stroke-width="5"/>
+  <circle cx="256" cy="104" r="11" fill="#ff2d78" stroke="#5a2a00" stroke-width="5"/>
+  <circle cx="316" cy="136" r="10" fill="#ff2d78" stroke="#5a2a00" stroke-width="5"/>
+
+  <!-- sparkles -->
+  <g fill="#ffffff">
+    <path d="M86 108 l6 14.5 14.5 6 -14.5 6 -6 14.5 -6 -14.5 -14.5 -6 14.5 -6 Z" opacity=".95"/>
+    <path d="M430 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 Z" opacity=".9"/>
+    <path d="M70 330 l4.5 11 11 4.5 -11 4.5 -4.5 11 -4.5 -11 -11 -4.5 11 -4.5 Z" opacity=".85"/>
+    <path d="M444 318 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" opacity=".85"/>
+    <circle cx="112" cy="300" r="5" opacity=".85"/>
+    <circle cx="402" cy="290" r="4" opacity=".8"/>
+    <circle cx="60" cy="420" r="4" fill="#ffb020" opacity=".85"/>
+    <circle cx="452" cy="430" r="5" fill="#ff2d78" opacity=".85"/>
   </g>
 
   <!-- wordmark -->
-  <g filter="url(#soft)" font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle" transform="skewY(-4)">
-    <text x="101" y="112" font-size="30" fill="#0a0a0d" stroke="#0a0a0d" stroke-width="10" stroke-linejoin="round">BRAWL</text>
-    <text x="100" y="110" font-size="30" fill="url(#brawlFill)">BRAWL</text>
-
-    <text x="101" y="150" font-size="34" fill="#0a0a0d" stroke="#0a0a0d" stroke-width="10" stroke-linejoin="round">LOOKUP</text>
-    <text x="100" y="148" font-size="34" fill="url(#lookupFill)">LOOKUP</text>
+  <g font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle" filter="url(#soft)">
+    <g transform="skewY(-3)">
+      <text x="258" y="358" font-size="92" fill="#6b0f3c" stroke="#6b0f3c" stroke-width="20" stroke-linejoin="round">BRAWL</text>
+      <text x="258" y="358" font-size="92" fill="#ff2d78" stroke="#ff2d78" stroke-width="10" stroke-linejoin="round">BRAWL</text>
+      <text x="256" y="355" font-size="92" fill="url(#brawlFill)">BRAWL</text>
+    </g>
+    <g transform="skewY(-3)">
+      <text x="258" y="446" font-size="80" fill="#5c2200" stroke="#5c2200" stroke-width="20" stroke-linejoin="round">LOOKUP</text>
+      <text x="258" y="446" font-size="80" fill="#5c2200" stroke="#5c2200" stroke-width="9" stroke-linejoin="round">LOOKUP</text>
+      <text x="256" y="443" font-size="80" fill="url(#lookupFill)">LOOKUP</text>
+    </g>
   </g>
 
-  <!-- glass highlight -->
-  <ellipse cx="100" cy="60" rx="78" ry="46" fill="url(#gloss)"/>
+  <rect x="4" y="4" width="504" height="504" rx="118" fill="url(#gloss)"/>
 </svg>
