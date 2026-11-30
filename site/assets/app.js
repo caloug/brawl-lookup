@@ -3,7 +3,7 @@
 
   // ⚠️ À remplir après avoir déployé le Worker (voir README.md) :
   // l'URL ressemble à "https://bs-lookup.TON-SOUS-DOMAINE.workers.dev"
-  const WORKER_URL = window.BS_WORKER_URL || 'https://bs-lookup.YOUR-SUBDOMAIN.workers.dev';
+  const WORKER_URL = window.BS_WORKER_URL || 'https://brawl-lookup.calebzth.workers.dev';
 
   const CDN = 'https://cdn.brawlify.com';
   const ICON = (id) => `${CDN}/profile-icons/regular/${id}.png`;
