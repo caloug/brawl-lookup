@@ -56,26 +56,44 @@
     pc.append(info);
     card.append(pc);
 
+    const allBrawlers = Array.isArray(p.brawlers) ? p.brawlers : [];
+    const p11 = allBrawlers.filter((b) => b.power === 11);
     const stats = [
       ['Trophées', p.trophies], ['Record', p.highestTrophies],
-      ['Victoires 3c3', p['3vs3Victories']], ['Brawlers', Array.isArray(p.brawlers) ? p.brawlers.length : null],
+      ['Victoires 3c3', p['3vs3Victories']],
+      ['Power 11', allBrawlers.length ? `${p11.length} / ${allBrawlers.length}` : null],
     ];
     const sg = el('div', 'stat-grid');
-    stats.forEach(([lbl, v]) => { const s = el('div', 'stat'); s.append(el('b', null, F(v)), el('span', null, lbl)); sg.append(s); });
+    stats.forEach(([lbl, v]) => { const s = el('div', 'stat'); s.append(el('b', null, v == null ? '—' : (typeof v === 'string' ? v : F(v))), el('span', null, lbl)); sg.append(s); });
     card.append(sg);
     result.append(card);
 
-    if (Array.isArray(p.brawlers) && p.brawlers.length) {
-      result.append(el('h2', 'sec', 'Meilleurs brawlers'));
+    if (allBrawlers.length) {
+      let showP11Only = false;
+      const toolbar = el('div', 'brawler-tools');
+      const secTitle = el('h2', 'sec', 'Brawlers');
+      const toggle = el('button', 'tog on'); toggle.type = 'button'; toggle.textContent = `Tous (${allBrawlers.length})`;
+      const toggle11 = el('button', 'tog'); toggle11.type = 'button'; toggle11.textContent = `Power 11 (${p11.length})`;
+      toolbar.append(toggle, toggle11);
+      result.append(secTitle, toolbar);
+
       const grid = el('div', 'brawlers');
-      [...p.brawlers].sort((a, b) => b.trophies - a.trophies).slice(0, 9).forEach((b) => {
-        const row = el('div', 'brawler');
-        row.append(img(BRAWLER(b.id), null));
-        const txt = el('div');
-        txt.append(el('div', 'bn', b.name), el('div', 'bt', F(b.trophies) + ' 🏆 · P' + (b.power ?? '?')));
-        row.append(txt); grid.append(row);
-      });
       result.append(grid);
+
+      const renderGrid = () => {
+        grid.replaceChildren();
+        const list = [...(showP11Only ? p11 : allBrawlers)].sort((a, b) => b.trophies - a.trophies);
+        list.forEach((b) => {
+          const row = el('div', 'brawler' + (b.power === 11 ? ' p11' : ''));
+          row.append(img(BRAWLER(b.id), null));
+          const txt = el('div');
+          txt.append(el('div', 'bn', b.name), el('div', 'bt', F(b.trophies) + ' 🏆 · P' + (b.power ?? '?')));
+          row.append(txt); grid.append(row);
+        });
+      };
+      toggle.onclick = () => { showP11Only = false; toggle.classList.add('on'); toggle11.classList.remove('on'); renderGrid(); };
+      toggle11.onclick = () => { showP11Only = true; toggle11.classList.add('on'); toggle.classList.remove('on'); renderGrid(); };
+      renderGrid();
     }
 
     if (Array.isArray(battles) && battles.length) {

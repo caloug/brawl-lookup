@@ -66,8 +66,13 @@
 
   h2.sec{font-family:var(--font-head);font-weight:800;font-size:15px;letter-spacing:.02em;margin:26px 0 12px}
 
+  .brawler-tools{display:flex;gap:8px;margin:-6px 0 12px}
+  .brawler-tools .tog{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+  .brawler-tools .tog.on{color:var(--fg);border-color:var(--accent);background:rgba(239,35,60,.12)}
+
   .brawlers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
   .brawler{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+  .brawler.p11{border-color:var(--accent)}
   .brawler img{width:34px;height:34px;flex:none}
   .brawler .bn{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brawler .bt{color:var(--muted);font-size:11px}
