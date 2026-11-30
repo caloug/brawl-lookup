@@ -102,6 +102,25 @@
     for (let i = fromIdx + 1; i <= toIdx; i++) total += RANK_STEPS[i].price;
     return total;
   }
+  // Fond sombre partagé affiché derrière un menu de rang ouvert, pour bien le détacher
+  // visuellement du contenu (brawlers, etc.) qui se trouve juste en dessous.
+  let boostBackdrop = null;
+  function getBoostBackdrop() {
+    if (!boostBackdrop) {
+      boostBackdrop = el('div', 'boost-backdrop');
+      boostBackdrop.onclick = () => closeAllRankMenus();
+      document.body.append(boostBackdrop);
+    }
+    return boostBackdrop;
+  }
+  function closeAllRankMenus() {
+    document.querySelectorAll('.boost-menu.open').forEach((m) => {
+      m.classList.remove('open');
+      const f = m.closest('.boost-field'); if (f) f.classList.remove('open');
+    });
+    if (boostBackdrop) boostBackdrop.classList.remove('open');
+  }
+
   // Un menu déroulant perso avec l'icône de rang à côté de chaque choix
   // (un <select> natif ne peut pas afficher d'image dans ses options).
   function rankField(initialIdx, onChange) {
@@ -121,7 +140,7 @@
         icon.src = RANK_ICON(r.tier);
         label.textContent = r.display;
         items.forEach((it, k) => it.classList.toggle('sel', k === i));
-        close();
+        closeAllRankMenus();
         onChange(i);
       };
       menu.append(item);
@@ -129,18 +148,18 @@
     });
     field.append(menu);
 
-    const onDocClick = (e) => { if (!field.contains(e.target)) close(); };
-    const close = () => { menu.classList.remove('open'); field.classList.remove('open'); document.removeEventListener('click', onDocClick); };
     ctrl.onclick = (e) => {
       e.stopPropagation();
       const willOpen = !menu.classList.contains('open');
-      document.querySelectorAll('.boost-menu.open').forEach((m) => { m.classList.remove('open'); m.closest('.boost-field').classList.remove('open'); });
+      closeAllRankMenus();
       if (willOpen) {
-        menu.classList.add('open'); field.classList.add('open'); document.addEventListener('click', onDocClick);
+        menu.classList.add('open'); field.classList.add('open');
+        getBoostBackdrop().classList.add('open');
         const sel = menu.querySelector('.boost-menu-item.sel');
         if (sel) sel.scrollIntoView({ block: 'center' });
       }
     };
+    menu.addEventListener('click', (e) => e.stopPropagation());
     return field;
   }
 
