@@ -6,6 +6,7 @@
 <title>Brawl Lookup — cherche n'importe quel joueur</title>
 <meta name="description" content="Entre n'importe quel tag Brawl Stars et vois combien de brawlers Power 11 il a.">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.brawlify.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +30,8 @@
   a{color:inherit}
   .wrap{max-width:720px;margin:0 auto;padding:0 20px 80px}
 
-  .top{display:flex;align-items:center;gap:10px;padding:22px 2px}
-  .top .dmk{width:18px;height:18px;background:var(--accent);transform:rotate(45deg);border-radius:4px;flex:none;
-    box-shadow:0 0 18px rgba(239,35,60,.55)}
-  .top b{font-family:var(--font-head);font-weight:800;font-size:16px;letter-spacing:-.01em}
+  .top{display:flex;align-items:center;gap:10px;padding:18px 2px}
+  .top img.badge{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 8px rgba(239,35,60,.3))}
   .top span{color:var(--muted);font-size:13px}
 
   .hero{text-align:center;padding:30px 10px 28px}
@@ -137,7 +136,7 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><div class="dmk"></div><b>Brawl Lookup</b><span>· recherche n'importe quel joueur</span></div>
+    <div class="top"><img class="badge" src="assets/logo.svg" alt="Brawl Lookup" width="40" height="40"><span>· recherche n'importe quel joueur</span></div>
 
     <section class="hero" id="hero">
       <p class="eyebrow">Brawl Stars</p>
