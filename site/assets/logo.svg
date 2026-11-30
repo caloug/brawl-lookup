@@ -87,14 +87,14 @@
   <!-- wordmark -->
   <g font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle" filter="url(#soft)">
     <g transform="skewY(-3)">
-      <text x="258" y="358" font-size="92" fill="#6b0f3c" stroke="#6b0f3c" stroke-width="20" stroke-linejoin="round">BRAWL</text>
-      <text x="258" y="358" font-size="92" fill="#ff2d78" stroke="#ff2d78" stroke-width="10" stroke-linejoin="round">BRAWL</text>
-      <text x="256" y="355" font-size="92" fill="url(#brawlFill)">BRAWL</text>
+      <text x="258" y="358" font-size="100" fill="#6b0f3c" stroke="#6b0f3c" stroke-width="20" stroke-linejoin="round">NOVA</text>
+      <text x="258" y="358" font-size="100" fill="#ff2d78" stroke="#ff2d78" stroke-width="10" stroke-linejoin="round">NOVA</text>
+      <text x="256" y="355" font-size="100" fill="url(#brawlFill)">NOVA</text>
     </g>
     <g transform="skewY(-3)">
-      <text x="258" y="446" font-size="80" fill="#5c2200" stroke="#5c2200" stroke-width="20" stroke-linejoin="round">LOOKUP</text>
-      <text x="258" y="446" font-size="80" fill="#5c2200" stroke="#5c2200" stroke-width="9" stroke-linejoin="round">LOOKUP</text>
-      <text x="256" y="443" font-size="80" fill="url(#lookupFill)">LOOKUP</text>
+      <text x="258" y="446" font-size="86" fill="#5c2200" stroke="#5c2200" stroke-width="20" stroke-linejoin="round">SHOP</text>
+      <text x="258" y="446" font-size="86" fill="#5c2200" stroke="#5c2200" stroke-width="9" stroke-linejoin="round">SHOP</text>
+      <text x="256" y="443" font-size="86" fill="url(#lookupFill)">SHOP</text>
     </g>
   </g>
 
