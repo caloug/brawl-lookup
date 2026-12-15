@@ -123,7 +123,7 @@ async function handleKings(url, env) {
   const page = all.slice(offset, offset + limit);
 
   const brawlers = await Promise.all(page.map(async (b) => {
-    const r = await callApi(`/rankings/${region}/brawlers/${b.id}?limit=3`, env.BS_API_KEY, 1800);
+    const r = await callApi(`/rankings/${region}/brawlers/${b.id}?limit=10`, env.BS_API_KEY, 1800);
     if (!r.ok) return { id: b.id, name: b.name, empty: true, top: [] };
     const items = (r.data && r.data.items) || [];
     return {
