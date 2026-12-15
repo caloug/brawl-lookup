@@ -15,6 +15,9 @@
 //   GET /club?tag=XXXXXXX         -> infos d'un club
 //   GET /rankings?region=CH&type=players|clubs|brawlers[&brawler=ID] -> classement mondial/régional
 //     (region = "global" ou un code pays ISO à 2 lettres, ex. "CH", "FR" ; "brawler" requis si type=brawlers)
+//   GET /kings?region=CH&offset=0&limit=20 -> top 3 joueurs suisses (ou autre région) pour une page de brawlers
+//     ("Swiss Brawler Kings" : qui domine chaque brawler, un par un, paginé pour rester sous la limite de
+//     sous-requêtes d'un Worker Cloudflare)
 
 const API = 'https://bsproxy.royaleapi.dev/v1';
 
@@ -24,10 +27,10 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type',
 };
 
-function json(data, status = 200) {
+function json(data, status = 200, maxAge = 20) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=20', ...CORS },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${maxAge}`, ...CORS },
   });
 }
 
@@ -39,10 +42,10 @@ function normTag(raw) {
   return t;
 }
 
-async function callApi(path, key) {
+async function callApi(path, key, cacheTtl = 20) {
   const res = await fetch(API + path, {
     headers: { Authorization: `Bearer ${key}`, Accept: 'application/json' },
-    cf: { cacheTtl: 20, cacheEverything: true },
+    cf: { cacheTtl, cacheEverything: true },
   });
   const body = await res.text();
   let data;
@@ -102,6 +105,45 @@ async function handleRankings(url, env) {
   return json({ error: `L'API Brawl Stars a répondu une erreur (${status}).` }, 502);
 }
 
+// "Swiss Brawler Kings" : pour chaque brawler (un par un, paginé), le top 3 réel du classement par pays
+// (/rankings/{region}/brawlers/{id}), jamais les trophées globaux du joueur. Paginé par offset/limit pour
+// rester largement sous la limite de sous-requêtes d'un Worker Cloudflare (gratuit : 50 par requête), et
+// mis en cache côté edge (réponse + chaque appel à l'API Brawl Stars) pour éviter de marteler l'API.
+async function handleKings(url, env) {
+  const region = normRegion(url.searchParams.get('region')) || 'CH';
+  if (!/^(global|[A-Z]{2})$/.test(region)) return json({ error: 'Région invalide. Utilise un code pays à 2 lettres (ex. CH).' }, 400);
+  const offset = Math.max(0, parseInt(url.searchParams.get('offset'), 10) || 0);
+  const limit = Math.min(30, Math.max(1, parseInt(url.searchParams.get('limit'), 10) || 20));
+
+  // Le catalogue des brawlers change rarement : cache long (24h) côté edge.
+  const cat = await callApi('/brawlers?limit=200', env.BS_API_KEY, 86400);
+  if (!cat.ok) return json({ error: `Impossible de lire le catalogue des brawlers (${cat.status}).` }, 502);
+  const all = (cat.data.items || []).map((b) => ({ id: b.id, name: b.name })).sort((a, z) => a.name.localeCompare(z.name));
+  const total = all.length;
+  const page = all.slice(offset, offset + limit);
+
+  const brawlers = await Promise.all(page.map(async (b) => {
+    const r = await callApi(`/rankings/${region}/brawlers/${b.id}?limit=3`, env.BS_API_KEY, 1800);
+    if (!r.ok) return { id: b.id, name: b.name, empty: true, top: [] };
+    const items = (r.data && r.data.items) || [];
+    return {
+      id: b.id,
+      name: b.name,
+      empty: items.length === 0,
+      top: items.map((x) => ({
+        tag: (x.tag || '').replace('#', ''),
+        name: x.name,
+        trophies: x.trophies, // trophées AVEC ce brawler précis, jamais les trophées globaux
+        rank: x.rank,
+        club: (x.club && x.club.name) || null,
+        icon: (x.icon && x.icon.id) || null,
+      })),
+    };
+  }));
+
+  return json({ region, offset, limit, total, updatedAt: new Date().toISOString(), brawlers }, 200, 1800);
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -115,7 +157,8 @@ export default {
       if (url.pathname === '/battlelog') return await handleBattlelog(tag, env);
       if (url.pathname === '/club') return await handleClub(tag, env);
       if (url.pathname === '/rankings') return await handleRankings(url, env);
-      return json({ error: 'Route inconnue. Utilise /player, /battlelog, /club (avec ?tag=) ou /rankings (avec ?region=&type=)' }, 404);
+      if (url.pathname === '/kings') return await handleKings(url, env);
+      return json({ error: 'Route inconnue. Utilise /player, /battlelog, /club (avec ?tag=), /rankings (avec ?region=&type=) ou /kings (avec ?region=&offset=&limit=)' }, 404);
     } catch (e) {
       return json({ error: 'Erreur serveur : ' + (e && e.message ? e.message : String(e)) }, 500);
     }
