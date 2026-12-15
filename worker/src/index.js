@@ -13,6 +13,8 @@
 //   GET /player?tag=XXXXXXX       -> profil complet d'un joueur
 //   GET /battlelog?tag=XXXXXXX    -> ses derniers combats
 //   GET /club?tag=XXXXXXX         -> infos d'un club
+//   GET /rankings?region=CH&type=players|clubs|brawlers[&brawler=ID] -> classement mondial/régional
+//     (region = "global" ou un code pays ISO à 2 lettres, ex. "CH", "FR" ; "brawler" requis si type=brawlers)
 
 const API = 'https://bsproxy.royaleapi.dev/v1';
 
@@ -73,6 +75,33 @@ async function handleClub(tag, env) {
   return json({ error: `L'API Brawl Stars a répondu une erreur (${status}).` }, 502);
 }
 
+// "global" ou un code pays ISO à 2 lettres (l'API accepte ça directement comme segment d'URL).
+function normRegion(raw) {
+  const r = (raw || 'global').trim();
+  if (/^global$/i.test(r)) return 'global';
+  return /^[A-Za-z]{2}$/.test(r) ? r.toUpperCase() : null;
+}
+
+async function handleRankings(url, env) {
+  const region = normRegion(url.searchParams.get('region'));
+  const type = (url.searchParams.get('type') || 'players').toLowerCase();
+  if (!region) return json({ error: 'Région invalide. Utilise "global" ou un code pays à 2 lettres (ex. CH, FR).' }, 400);
+  let path;
+  if (type === 'players') path = `/rankings/${region}/players`;
+  else if (type === 'clubs') path = `/rankings/${region}/clubs`;
+  else if (type === 'brawlers') {
+    const brawler = (url.searchParams.get('brawler') || '').replace(/[^0-9]/g, '');
+    if (!brawler) return json({ error: 'Il manque ?brawler=ID pour un classement par brawler.' }, 400);
+    path = `/rankings/${region}/brawlers/${brawler}`;
+  } else {
+    return json({ error: 'type invalide. Utilise players, clubs ou brawlers.' }, 400);
+  }
+  const { ok, status, data } = await callApi(path + '?limit=200', env.BS_API_KEY);
+  if (ok) return json(data);
+  if (status === 404) return json({ error: 'Rien trouvé pour cette région (ou cette région n’existe pas côté Brawl Stars).' }, 404);
+  return json({ error: `L'API Brawl Stars a répondu une erreur (${status}).` }, 502);
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -85,7 +114,8 @@ export default {
       if (url.pathname === '/player') return await handlePlayer(tag, env);
       if (url.pathname === '/battlelog') return await handleBattlelog(tag, env);
       if (url.pathname === '/club') return await handleClub(tag, env);
-      return json({ error: 'Route inconnue. Utilise /player, /battlelog ou /club avec ?tag=' }, 404);
+      if (url.pathname === '/rankings') return await handleRankings(url, env);
+      return json({ error: 'Route inconnue. Utilise /player, /battlelog, /club (avec ?tag=) ou /rankings (avec ?region=&type=)' }, 404);
     } catch (e) {
       return json({ error: 'Erreur serveur : ' + (e && e.message ? e.message : String(e)) }, 500);
     }
